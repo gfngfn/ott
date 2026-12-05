@@ -3069,7 +3069,7 @@ and pp_symterm m xd sie de st : string =
       match m with
       | Tex xo ->
           "\\no-parses!(```"
-          ^ "<<"^Auxl.pp_tex_escape s^">>"
+          ^ "<<"^s^">>" (* TODO: ideally, we should escape backticks in `s`. *)
           ^ "```)"
       | _ ->
           Printf.sprintf "(PARSE_ERROR \"%s\" \"%s\")"
